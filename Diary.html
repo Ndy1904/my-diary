@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>My Secret Diary</title>
+<style>
+body {
+    background: linear-gradient(#f8cdda, #1d2b64);
+    font-family: 'Segoe Script', cursive;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login, .book {
+    width: 340px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.book { display:none; background:#fdf6e3; }
+
+textarea {
+    width:100%;
+    height:260px;
+    border:none;
+    resize:none;
+    background: repeating-linear-gradient(#fdf6e3,#fdf6e3 28px,#e8dcc2 29px);
+    line-height:29px;
+    padding:10px;
+}
+
+button,input{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border-radius:8px;
+    border:none;
+}
+
+button{background:#c49b63;color:white;}
+.controls{display:flex;gap:5px;}
+.controls button{width:50%;}
+</style>
+</head>
+<body>
+
+<div class="login" id="loginBox">
+    <h2>🔐 My Secret Diary</h2>
+    <input type="password" id="password" placeholder="Masukkan Password">
+    <button onclick="login()">Masuk</button>
+</div>
+
+<div class="book" id="diaryBox">
+    <h2>📖 My Secret Diary</h2>
+    <div id="pageNum"></div>
+    <textarea id="text"></textarea>
+
+    <div class="controls">
+        <button onclick="prevPage()">⬅ Prev</button>
+        <button onclick="nextPage()">Next ➡</button>
+    </div>
+
+    <button onclick="save()">💾 Simpan</button>
+    <button onclick="changePassword()">🔑 Ganti Password</button>
+</div>
+
+<script>
+let page = 1;
+const FIXED_PASSWORD = "(:";
+localStorage.setItem("diary_pw", FIXED_PASSWORD);
+
+function login(){
+    const pw = document.getElementById("password").value;
+
+    if(pw === FIXED_PASSWORD){
+        document.getElementById("loginBox").style.display="none";
+        document.getElementById("diaryBox").style.display="block";
+        load();
+    } else {
+        alert("Password salah! Gunakan (: ");
+    }
+}
+
+function load(){
+    document.getElementById("text").value = localStorage.getItem("page_"+page) || "";
+    document.getElementById("pageNum").innerText = "Halaman " + page;
+}
+
+function save(){
+    localStorage.setItem("page_"+page, document.getElementById("text").value);
+    alert("Disimpan ❤️");
+}
+
+function nextPage(){ save(); page++; load(); }
+function prevPage(){ if(page>1){ save(); page--; load(); } }
+</script>
